@@ -1,0 +1,61 @@
+using UnityEngine;
+
+public class EnemyController : MonoBehaviour
+{
+    public float speed = 1.0f;
+    public bool isVertical;
+    public float changeTime = 2.0f;
+
+    Rigidbody2D rb;
+    float timer;
+    int direction = 1;
+    Animator anim;
+    bool broken = true;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        timer = changeTime;
+        anim = GetComponent<Animator>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (!broken) return;
+        timer -= Time.deltaTime;
+        if (timer < 0)
+        {
+            direction = -direction;
+            timer = changeTime;
+        }
+        Vector2 pos = rb.position;
+        if (isVertical)
+        {
+            pos.y = pos.y + Time.deltaTime * speed * direction;
+            anim.SetFloat("MoveX", 0);
+            anim.SetFloat("MoveY", direction);
+        }
+        else
+        {
+            pos.x = pos.x + Time.deltaTime * speed * direction;
+            anim.SetFloat("MoveX", direction);
+            anim.SetFloat("MoveY", 0);
+        }
+        rb.MovePosition(pos);
+    }
+    void OnCollisionEnter2D(Collision2D otehr)
+    {
+        RubyController rubyCon = otehr.gameObject.GetComponent<RubyController>();
+        if (rubyCon != null)
+        {
+            rubyCon.ChangeHealth(-1);
+        }
+    }
+    public void Fix()
+    {
+        broken = false;
+        rb.simulated = false;
+        anim.SetTrigger("Fixed");
+    }
+}

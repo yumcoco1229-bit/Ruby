@@ -3710,6 +3710,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Ruby_0
       objectReference: {fileID: 0}
+    - target: {fileID: 5691022501385423463, guid: 0c7d4cd6a1f93a84a87243b4ddc8eddf, type: 3}
+      propertyPath: prefab
+      value: 
+      objectReference: {fileID: 1672578830154148662, guid: 6e01f2966f2d89b44ac45cd9a515c875, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
